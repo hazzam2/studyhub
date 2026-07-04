@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tasks.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/grades">📊 Grades</a></li>
+        <li><a href="#">⚙️ Settings</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>My Courses</h1>
+
+    </div>
+
+    <div class="task-form-card">
+
+        <form action="/add-course" method="POST" class="task-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Course Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="instructor"
+                placeholder="Instructor"
+            >
+
+            <input
+                type="color"
+                name="color"
+                value="#3b82f6"
+            >
+
+            <button type="submit" class="add-btn">
+                + Add Course
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2 class="task-heading">My Courses</h2>
+
+    {% for course in courses %}
+
+    <div class="task-card">
+
+        <div class="task-info">
+
+            <h3>{{ course.name }}</h3>
+
+            <p>👨‍🏫 {{ course.instructor }}</p>
+
+        </div>
+
+        <div class="task-actions">
+
+            <span class="priority">
+                {{ course.color }}
+            </span>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

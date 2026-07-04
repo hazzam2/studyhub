@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Notes{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/notes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades">📊 Grades</a></li>
+        <li><a href="#">⚙️ Settings</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>📝 Notes</h1>
+
+    </div>
+
+    <div class="task-form-card">
+
+        <form action="/add-note" method="POST" class="task-form">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Note Title"
+                required
+            >
+
+            <select name="course_id">
+
+                <option value="">Select Course</option>
+
+                {% for course in courses %}
+                <option value="{{ course.id }}">
+                    {{ course.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <textarea
+                name="content"
+                placeholder="Write your notes here..."
+                required
+            ></textarea>
+
+            <button class="add-btn">
+
+                + Save Note
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2 class="task-heading">My Notes</h2>
+
+    {% for note in notes %}
+
+    <div class="task-card">
+
+        <div class="task-info">
+
+            <h3>{{ note.title }}</h3>
+
+            {% if note.course %}
+            <p class="course-name">
+                📚 {{ note.course.name }}
+            </p>
+            {% endif %}
+
+            <p>{{ note.content }}</p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.name }}{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades" class="active">📊 Grade Manager</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>{{ course.name }}</h1>
+
+    </div>
+
+    {% if scheme %}
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>Coursework</h2>
+
+            <h1>{{ scheme.coursework_weight }}%</h1>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Final Exam</h2>
+
+            <h1>{{ scheme.final_weight }}%</h1>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Grade Manager</h2>
+
+        <div class="buttons">
+
+            <a class="add-btn"
+               href="/grades/{{ course.id }}/components">
+
+                Manage Components
+
+            </a>
+
+            <a class="add-btn"
+               href="/grades/{{ course.id }}/marks">
+
+                Enter Grades
+
+            </a>
+
+            <a class="add-btn"
+               href="/grades/{{ course.id }}/analysis">
+
+                View Analysis
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="section">
+
+        <h2>No grading scheme found.</h2>
+
+        <p>Create one to start tracking your grades.</p>
+
+        <br>
+
+        <a class="add-btn"
+           href="/grades/{{ course.id }}/setup">
+
+            Create Grade Scheme
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/tasks.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <a href="/calendar">📅 Calendar</a>
+        <li><a href="/grades">📊 Grades</a></li>        
+        <li><a href="#">⚙ Settings</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>My Tasks</h1>
+
+    </div>
+
+    <!-- Add Task -->
+
+    <div class="task-form-card">
+
+        <form action="/add-task" method="POST" class="task-form">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Task Title"
+                required
+            >
+
+            <input
+                type="date"
+                name="due_date"
+                required
+            >
+
+            <select name="priority">
+
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+
+            </select>
+<select name="course_id">
+    <option value="">Select Course</option>
+    {% for course in courses %}
+    <option value="{{ course.id }}">{{ course.name }}</option>
+    {% endfor %}
+</select>
+            <button type="submit" class="add-btn">
+
+                + Add Task  
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2 class="task-heading">Current Tasks</h2>
+
+    {% for task in tasks %}
+
+    <div class="task-card">
+
+        <div class="task-info">
+
+    <h3 class="{% if task.completed %}completed{% endif %}">
+        {{ task.title }}
+    </h3>
+
+    {% if task.course %}
+
+        <p class="course-name">
+            📚 {{ task.course.name }}
+        </p>
+
+    {% endif %}
+
+    <p>📅 {{ task.due_date }}</p>
+
+</div>
+
+        <div class="task-actions">
+
+            <span class="priority {{ task.priority|lower }}">
+
+                {{ task.priority }}
+
+            </span>
+
+            <a href="/complete-task/{{ task.id }}" class="complete-btn">
+
+    {% if task.completed %}
+        ↩ Undo
+    {% else %}
+        ✓ Complete
+    {% endif %}
+
+</a>
+<a href="/edit-task/{{ task.id }}" class="complete-btn">
+    ✏️ Edit
+</a>
+
+            <a href="/delete-task/{{ task.id }}" class="delete-btn">
+
+    🗑 Delete
+
+</a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

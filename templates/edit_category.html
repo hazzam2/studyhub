@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Category{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="main">
+
+<h1>Edit Category</h1>
+
+<div class="grade-form-card">
+
+<form action="/update-category/{{ category.id }}"
+      method="POST"
+      class="grade-form">
+
+<input
+type="text"
+name="name"
+value="{{ category.name }}"
+required>
+
+<input
+type="number"
+name="weight"
+value="{{ category.weight }}"
+required>
+
+<input
+type="number"
+name="total_items"
+value="{{ category.total_items }}"
+required>
+
+<input
+type="number"
+name="best_items"
+value="{{ category.best_items }}"
+required>
+
+<button class="add-btn">
+
+Save Changes
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

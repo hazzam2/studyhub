@@ -1,0 +1,51 @@
+.courses-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+
+    gap:20px;
+
+    margin-top:30px;
+
+}
+
+.course-card{
+
+    background:#1f2937;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+}
+
+.course-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.course-color{
+
+    width:60px;
+
+    height:10px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+}
+
+.course-card h2{
+
+    margin-bottom:10px;
+
+}

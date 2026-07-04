@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Enter Grades{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades" class="active">📊 Grades</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>{{ course.name }}</h1>
+
+    </div>
+
+    {% for category in scheme.categories %}
+
+    <div class="task-card">
+
+        <h2>{{ category.name }}</h2>
+
+        <p>
+
+            Weight:
+            {{ category.weight }}%
+
+            |
+
+            Best
+            {{ category.best_items }}
+            of
+            {{ category.total_items }}
+
+        </p>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Score</th>
+                    <th>Out Of</th>
+                    <th></th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in category.items %}
+
+            <tr>
+
+                <form
+                action="/update-item/{{ item.id }}"
+                method="POST">
+
+                    <td>
+
+                        {{ item.name }}
+
+                    </td>
+
+                    <td>
+
+                        <input
+                        type="number"
+                        step="0.01"
+                        name="score"
+                        value="{{ item.score }}">
+
+                    </td>
+
+                    <td>
+
+                        <input
+                        type="number"
+                        step="0.01"
+                        name="out_of"
+                        value="{{ item.out_of }}">
+
+                    </td>
+
+                    <td>
+
+                        <button
+                        class="add-btn">
+
+                            Save
+
+                        </button>
+
+                    </td>
+
+                </form>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <br>
+
+    {% endfor %}
+
+    <a
+    href="/grades/{{ course.id }}/analysis"
+    class="add-btn">
+
+        Calculate Grade
+
+    </a>
+
+</div>
+
+{% endblock %}

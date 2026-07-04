@@ -1,0 +1,75 @@
+/* =========================
+   Grade Form
+========================= */
+
+.grade-form-card{
+    background:#1f2937;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:40px;
+}
+
+.grade-form{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.grade-form input,
+.grade-form select{
+    flex:1;
+    min-width:220px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#374151;
+    color:white;
+    font-size:15px;
+}
+
+.add-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+/* =========================
+   Grade Cards
+========================= */
+
+.task-card{
+    background:#1f2937;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.task-info h3{
+    margin-bottom:10px;
+    color:white;
+}
+
+.task-info p{
+    color:#9ca3af;
+    margin:6px 0;
+}

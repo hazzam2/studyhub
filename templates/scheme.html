@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Grade Scheme{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/scheme.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades">📊 Grade Manager</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>{{ course.name }} Grade Scheme</h1>
+
+    </div>
+
+    <div class="grade-form-card">
+
+        <form action="/add-category" method="POST" class="grade-form">
+
+            <input
+                type="hidden"
+                name="course_id"
+                value="{{ course.id }}"
+            >
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Category Name"
+                required
+            >
+
+            <input
+                type="number"
+                name="weight"
+                placeholder="Weight %"
+                required
+            >
+
+            <input
+                type="number"
+                name="total_items"
+                placeholder="Total Items"
+                required
+            >
+
+            <input
+                type="number"
+                name="best_items"
+                placeholder="Best Items"
+                required
+            >
+
+            <button class="add-btn">
+
+                + Add Category
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <h2>Current Categories</h2>
+
+    {% for category in categories %}
+
+    <div class="task-card">
+
+        <div class="task-info">
+
+            <h3>{{ category.name }}</h3>
+
+            <p>Weight: {{ category.weight }}%</p>
+
+            <p>Best {{ category.best_items }} of {{ category.total_items }}</p>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="task-card">
+
+        <div class="task-info">
+
+            <h3>No categories yet.</h3>
+
+            <p>Create your first grading category above.</p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

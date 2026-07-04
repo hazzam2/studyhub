@@ -1,0 +1,195 @@
+/* =========================
+   Task Form
+========================= */
+
+.task-form-card{
+    background:#1f2937;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:40px;
+}
+
+.task-form{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.task-form input,
+.task-form select{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#374151;
+    color:white;
+    font-size:15px;
+}
+
+.task-form input{
+    flex:2;
+    min-width:180px;
+}
+
+.task-form select{
+    min-width:160px;
+}
+
+.add-btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+.task-heading{
+    margin-bottom:25px;
+    color:white;
+}
+
+/* =========================
+   Task Cards
+========================= */
+
+.task-card{
+    background:#1f2937;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.task-info h3{
+    color:white;
+    margin-bottom:8px;
+}
+
+.task-info p{
+    color:#9ca3af;
+    margin:4px 0;
+}
+
+.course-name{
+    color:#60a5fa !important;
+    font-weight:600;
+}
+
+/* =========================
+   Right Side
+========================= */
+
+.task-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+/* =========================
+   Priority
+========================= */
+
+.priority{
+    padding:8px 18px;
+    border-radius:25px;
+    color:white;
+    font-weight:bold;
+}
+
+.high{
+    background:#ef4444;
+}
+
+.medium{
+    background:#f59e0b;
+}
+
+.low{
+    background:#22c55e;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.complete-btn,
+.delete-btn{
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.complete-btn{
+    background:#2563eb;
+}
+
+.complete-btn:hover{
+    background:#1d4ed8;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+/* =========================
+   Completed Task
+========================= */
+
+.completed{
+    text-decoration:line-through;
+    color:#9ca3af;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width:900px){
+
+    .task-card{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .task-actions{
+        width:100%;
+    }
+
+    .task-form{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .task-form input,
+    .task-form select,
+    .add-btn{
+        width:100%;
+    }
+
+}

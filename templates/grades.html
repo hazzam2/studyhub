@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Grade Manager{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades" class="active">📊 Grades</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>Grade Manager</h1>
+
+    </div>
+
+    <div class="cards">
+
+        {% for course in courses %}
+
+        <a class="card"
+           href="/grades/{{ course.id }}"
+           style="text-decoration:none;color:inherit;">
+
+            <div style="height: 8px; border-radius: 10px; background: {{ course.color }}; margin-bottom: 15px;"></div>
+
+            <h2>{{ course.name }}</h2>
+
+            <p>{{ course.instructor }}</p>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

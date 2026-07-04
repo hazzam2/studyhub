@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <a href="/calendar">📅 Calendar</a>
+        <li><a href="/grades">📊 Grades</a></li> 
+        <li><a href="#">⚙️ Settings</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+    </ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <!-- Top Bar -->
+
+    <div class="topbar">
+
+        <h1>Dashboard</h1>
+
+        <div class="profile">
+            🔔
+            👤
+        </div>
+
+    </div>
+
+    <!-- Welcome -->
+
+    <h2>Welcome Back 👋</h2>
+
+    <p>Let's have a productive day.</p>
+
+    <!-- Statistics -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>{{ total_tasks }}</h2>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ completed_tasks }}</h2>
+            <p>Completed Tasks</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ pending_tasks }}</h2>
+            <p>Pending Tasks</p>
+        </div>
+
+    </div>
+
+    <!-- Dashboard Grid -->
+
+    <div class="dashboard-grid">
+
+        <!-- Upcoming Tasks -->
+
+        <div class="section">
+
+            <h2>📅 Upcoming Tasks</h2>
+
+            {% if tasks %}
+
+                {% for task in tasks %}
+
+                <div class="deadline">
+
+                    <div>
+
+                        <strong>{{ task.title }}</strong>
+
+                        {% if task.course %}
+                        <br>
+                        <small style="color:#60a5fa;">
+                            📚 {{ task.course.name }}
+                        </small>
+                        {% endif %}
+
+                    </div>
+
+                    <span>{{ task.due_date }}</span>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No upcoming tasks.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Progress -->
+
+        <div class="section">
+
+            <h2>📈 Weekly Progress</h2>
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    style="width: {{ progress }}%;">
+                </div>
+
+            </div>
+
+            <p style="margin-top:15px;">
+                {{ progress }}% Completed
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

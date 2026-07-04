@@ -1,0 +1,97 @@
+/* =========================
+   Reset
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#111827;
+    color:white;
+}
+
+/* =========================
+   Sidebar
+========================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:250px;
+    height:100vh;
+    background:#18212f;
+    padding:30px;
+    border-right:1px solid #2f3a4c;
+}
+
+.sidebar h2{
+    margin-bottom:40px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    margin:20px 0;
+}
+
+.sidebar a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    color:#60a5fa;
+}
+
+/* =========================
+   Main
+========================= */
+
+.main{
+    margin-left:250px;
+    padding:40px;
+}
+
+/* =========================
+   Top Bar
+========================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.profile{
+    display:flex;
+    gap:20px;
+    font-size:24px;
+}
+
+/* =========================
+   Shared Buttons
+========================= */
+
+.add-btn{
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#2563eb;
+}

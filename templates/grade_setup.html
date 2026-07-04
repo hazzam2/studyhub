@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Grade Setup{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades">📊 Grade Manager</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>{{ course.name }}</h1>
+
+    </div>
+
+    <div class="task-card">
+
+        <h2>Course Grading Scheme</h2>
+
+        <form action="/save-scheme" method="POST">
+
+            <input
+                type="hidden"
+                name="course_id"
+                value="{{ course.id }}">
+
+            <label>Coursework Weight (%)</label>
+
+            <input
+                type="number"
+                name="coursework"
+                min="0"
+                max="100"
+                value="{{ scheme.coursework_weight if scheme else '' }}"
+                required>
+
+            <br><br>
+
+            <label>Final Weight (%)</label>
+
+            <input
+                type="number"
+                name="final"
+                min="0"
+                max="100"
+                value="{{ scheme.final_weight if scheme else '' }}"
+                required>
+
+            <br><br>
+
+            <button class="add-btn">
+
+                Save Scheme
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

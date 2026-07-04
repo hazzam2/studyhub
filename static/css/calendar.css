@@ -1,0 +1,11 @@
+.section{
+    background:#1f2937;
+    padding:25px;
+    border-radius:20px;
+}
+
+#calendar{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+}

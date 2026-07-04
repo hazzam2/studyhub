@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+<h2>📚 StudyHub</h2>
+
+<ul>
+
+<li><a href="/">🏠 Dashboard</a></li>
+<li><a href="/tasks">✅ Tasks</a></li>
+<li><a href="/courses">📖 Courses</a></li>
+<li><a href="/calendar">📅 Calendar</a></li>
+<li><a href="/notes">📝 Notes</a></li>
+<li><a href="/grades">📊 Grades</a></li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>{{ course.name }}</h1>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>{{ current }}%</h2>
+
+<p>Current Grade</p>
+
+</div>
+
+</div>
+
+<h2 style="margin-top:40px;">
+
+Category Breakdown
+
+</h2>
+
+{% for category in categories %}
+
+<div class="task-card">
+
+<div class="task-info">
+
+<h2>{{ category.name }}</h2>
+
+<p>
+
+Average:
+{{ category.average }}%
+
+</p>
+
+<p>
+
+Weight:
+{{ category.weight }}%
+
+</p>
+
+</div>
+
+<div>
+
+<h2>
+
+{{ category.contribution }}%
+
+</h2>
+
+<p>
+
+Contribution
+
+</p>
+
+</div>
+
+</div>
+<div class="progress-bar">
+
+<div
+class="progress-fill"
+style="width: {{ category.average }}%;">
+
+</div>
+
+</div>
+{% endfor %}
+
+<h2 style="margin-top:50px;">
+
+Need On Final
+
+</h2>
+
+<div class="task-card">
+
+<div class="task-info">
+
+<p>Pass (60%)</p>
+
+<p>70%</p>
+
+<p>80%</p>
+
+<p>90%</p>
+
+</div>
+
+<div>
+
+<p>{{ need60 }}%</p>
+
+<p>{{ need70 }}%</p>
+
+<p>{{ need80 }}%</p>
+
+<p>{{ need90 }}%</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

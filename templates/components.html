@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Components{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades" class="active">📊 Grades</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>{{ course.name }}</h1>
+
+    </div>
+
+    <div class="task-card">
+
+        <h2>Add Component</h2>
+
+        <form action="/add-category" method="POST">
+
+            <input
+                type="hidden"
+                name="scheme_id"
+                value="{{ scheme.id }}">
+
+            <label>Component Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Assignments"
+                required>
+
+            <label>Weight (%)</label>
+
+            <input
+                type="number"
+                name="weight"
+                step="0.1"
+                required>
+
+            <label>Total Grades</label>
+
+            <input
+                type="number"
+                name="total_items"
+                min="1"
+                required>
+
+            <label>Best Grades Count</label>
+
+            <input
+                type="number"
+                name="best_items"
+                min="1"
+                required>
+
+            <br><br>
+
+            <button class="add-btn">
+
+                Add Component
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <br>
+
+    <div class="task-card">
+
+        <h2>Current Components</h2>
+
+        {% if scheme.categories %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Weight</th>
+
+                    <th>Best</th>
+
+                    <th>Delete</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for category in scheme.categories %}
+
+                <tr>
+
+                    <td>{{ category.name }}</td>
+
+                    <td>{{ category.weight }}%</td>
+
+                    <td>
+
+                        {{ category.best_items }}
+
+                        /
+
+                        {{ category.total_items }}
+
+                    </td>
+
+                    <td>
+
+                        <a href="/delete-category/{{ category.id }}">
+
+                            🗑️
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>
+
+            No components added yet.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    <a
+        class="add-btn"
+        href="/grades/{{ course.id }}/marks">
+
+        Continue →
+
+    </a>
+
+</div>
+
+{% endblock %}

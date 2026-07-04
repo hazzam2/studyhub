@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Simulator{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/grades.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="sidebar">
+
+    <h2>📚 StudyHub</h2>
+
+    <ul>
+        <li><a href="/">🏠 Dashboard</a></li>
+        <li><a href="/tasks">✅ Tasks</a></li>
+        <li><a href="/courses">📖 Courses</a></li>
+        <li><a href="/calendar">📅 Calendar</a></li>
+        <li><a href="/notes">📝 Notes</a></li>
+        <li><a href="/grades">📊 Grades</a></li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>{{ course.name }} Simulator</h1>
+
+    </div>
+
+    <div class="grade-form-card">
+
+        <form method="POST">
+
+            <label>Final Exam Percentage</label>
+
+            <input
+                type="number"
+                name="final_score"
+                min="0"
+                max="100"
+                required
+            >
+
+            <button class="add-btn">
+
+                Simulate
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if simulated_grade is not none %}
+
+    <div class="card">
+
+        <h2>{{ simulated_grade }}%</h2>
+
+        <p>Projected Final Grade</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
